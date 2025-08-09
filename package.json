@@ -1,0 +1,59 @@
+{
+  "name": "auto-commit-extension",
+  "displayName": "Auto Commit Extension",
+  "description": "Automatically commits code after 100 changes with intelligent commit messages",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "autoCommit.enable",
+        "title": "Enable Auto Commit"
+      },
+      {
+        "command": "autoCommit.disable",
+        "title": "Disable Auto Commit"
+      },
+      {
+        "command": "autoCommit.resetCounter",
+        "title": "Reset Change Counter"
+      },
+      {
+        "command": "autoCommit.showStatus",
+        "title": "Show Auto Commit Status"
+      }
+    ],
+    "configuration": {
+      "title": "Auto Commit",
+      "properties": {
+        "autoCommit.changeThreshold": {
+          "type": "number",
+          "default": 100,
+          "description": "Number of changes before auto-commit"
+        },
+        "autoCommit.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable auto-commit"
+        },
+        "autoCommit.excludePatterns": {
+          "type": "array",
+          "default": ["node_modules/**", ".git/**", "*.log", "*.tmp"],
+          "description": "File patterns to exclude from change tracking"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "vscode": "^1.1.37"
+  },
+  "dependencies": {
+    "simple-git": "^3.19.1",
+    "minimatch": "^9.0.3"
+  }
+}
